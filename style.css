@@ -1,0 +1,9 @@
+.tab-group {
+    display: flex;
+    gap: 1rem;
+}
+
+.tab:focus {
+    background-color: red;
+    outline: none;
+}
