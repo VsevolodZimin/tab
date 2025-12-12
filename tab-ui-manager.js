@@ -1,13 +1,9 @@
 import { TabIterator } from "./tab-iterator.js";
-import { getMessage } from "./tab-content-manager.js";
 
-const tab1 = document.getElementById('tab1');
-const tab2 = document.getElementById('tab2');
-const tab3 = document.getElementById('tab3');
-const tab4 = document.getElementById('tab4');
-const tabGroup = document.querySelector('.tab-group');
-const contentBox = document.getElementById('content-box');
-const iterator = new TabIterator(tab1, tab2, tab3, tab4);
+const tabButtonGroup = document.querySelector('.tab-button-group');
+const tabContentBox = document.querySelector('.tab-content-box');
+const tabs = Array.from(document.querySelectorAll('.tab-button-group .tab'));
+const iterator = new TabIterator(...tabs);
 
 init();
 
@@ -19,7 +15,7 @@ iterator.getTabs().forEach(tab => {
     });
 })
 
-tabGroup.addEventListener('keydown', (event)=>{
+tabButtonGroup.addEventListener('keydown', (event)=>{
     if(event.key === "ArrowLeft"){
         iterator.prev().focus(); 
         showMessage(+(iterator.current().dataset.tab));
@@ -31,10 +27,14 @@ tabGroup.addEventListener('keydown', (event)=>{
 })
 
 function init(){
-    tab1.focus();
+    const firstTab = tabs.find(tab => tab.id === 'tab1')
+    firstTab.focus();
     showMessage(+(iterator.current(1)).dataset.tab);
 }
 
 function showMessage(tabNumber){
-    contentBox.textContent = getMessage(tabNumber);
+    const tabsContent = tabContentBox.querySelectorAll('.tab-content-box--tab');
+    tabsContent.forEach(tabContent => { tabContent.classList.add('hidden') });
+    const selectedTab = tabContentBox.querySelector(`#tab-content-box--tab${tabNumber}`);
+    selectedTab.classList.remove('hidden');
 }
